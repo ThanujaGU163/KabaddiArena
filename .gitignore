@@ -1,0 +1,8 @@
+.gradle/
+.idea/
+build/
+app/build/
+local.properties
+*.iml
+
+# Keep the original static prototype files if you want them, but Android Studio runs the app module.

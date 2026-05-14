@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kabaddi-Arena</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Matti performance scout</p>
+          <h1>Kabaddi-Arena</h1>
+        </div>
+        <div class="sync-pill" id="syncStatus">Offline ready</div>
+      </header>
+
+      <main>
+        <section class="live-panel" aria-labelledby="live-title">
+          <div class="match-strip">
+            <div>
+              <p class="eyebrow">Live logger</p>
+              <h2 id="live-title">Tap every raid and tackle</h2>
+            </div>
+            <button class="icon-button" id="undoBtn" title="Undo last action" aria-label="Undo last action">↶</button>
+          </div>
+
+          <div class="score-row">
+            <label>
+              Player
+              <select id="playerSelect"></select>
+            </label>
+            <label>
+              Match
+              <input id="matchName" value="Village Cup - Semi Final">
+            </label>
+          </div>
+
+          <div class="momentum-wrap">
+            <div class="momentum-head">
+              <span>Momentum score</span>
+              <strong id="momentumLabel">50</strong>
+            </div>
+            <div class="momentum-track">
+              <div id="momentumBar"></div>
+            </div>
+            <p id="dangerAlert" class="danger-alert">Balanced phase. Keep the pressure measured.</p>
+          </div>
+
+          <div class="action-grid">
+            <button class="primary-action raid" data-action="raid_success">Raid +</button>
+            <button class="primary-action raid empty" data-action="empty_raid">Empty raid</button>
+            <button class="primary-action tackle" data-action="tackle_success">Tackle +</button>
+            <button class="primary-action tackle miss" data-action="tackle_miss">Missed tackle</button>
+          </div>
+
+          <div class="zone-picker" aria-label="Court zone selector">
+            <button data-zone="left-baulk">Left baulk</button>
+            <button data-zone="center-baulk">Center baulk</button>
+            <button data-zone="right-baulk">Right baulk</button>
+            <button data-zone="left-bonus">Left bonus</button>
+            <button data-zone="center-bonus">Center bonus</button>
+            <button data-zone="right-bonus">Right bonus</button>
+          </div>
+        </section>
+
+        <section class="court-section" aria-labelledby="court-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Heatmap and replay</p>
+              <h2 id="court-title">Raider movement map</h2>
+            </div>
+            <button id="replayBtn" class="ghost-button">Replay route</button>
+          </div>
+          <div class="court" id="court">
+            <div class="court-line midline"></div>
+            <div class="court-line baulk"></div>
+            <div class="court-line bonus"></div>
+            <div class="zone z1" data-zone-name="left-baulk"></div>
+            <div class="zone z2" data-zone-name="center-baulk"></div>
+            <div class="zone z3" data-zone-name="right-baulk"></div>
+            <div class="zone z4" data-zone-name="left-bonus"></div>
+            <div class="zone z5" data-zone-name="center-bonus"></div>
+            <div class="zone z6" data-zone-name="right-bonus"></div>
+            <svg id="routeSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <polyline id="routeLine" points=""></polyline>
+            </svg>
+            <div class="runner" id="runner"></div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Performance statistics">
+          <article>
+            <span>Raid success</span>
+            <strong id="raidRate">0%</strong>
+          </article>
+          <article>
+            <span>Tackle success</span>
+            <strong id="tackleRate">0%</strong>
+          </article>
+          <article>
+            <span>Empty raid</span>
+            <strong id="emptyRate">0%</strong>
+          </article>
+          <article>
+            <span>Super tackles</span>
+            <strong id="superTackles">0</strong>
+          </article>
+        </section>
+
+        <section class="tabs" aria-label="Kabaddi-Arena modules">
+          <button class="active" data-tab="profile">Profile</button>
+          <button data-tab="season">Season</button>
+          <button data-tab="team">Coach</button>
+          <button data-tab="scout">Scout</button>
+          <button data-tab="community">Village</button>
+        </section>
+
+        <section class="tab-panel active" id="profile">
+          <div class="profile-card" id="shareCard">
+            <div>
+              <p class="eyebrow">Player profile</p>
+              <h2 id="cardName">Arjun Gowda</h2>
+              <p id="cardMeta">Left raider | Ankle hold escape | Mud-court specialist</p>
+              <div class="mini-stats">
+                <span id="cardRaid">Raid 0%</span>
+                <span id="cardTackle">Tackle 0%</span>
+                <span id="cardMomentum">Momentum 50</span>
+              </div>
+            </div>
+            <div class="qr" id="qrGrid" aria-label="Shareable QR scouting card"></div>
+          </div>
+          <div class="button-row">
+            <button id="downloadCard" class="solid-button">Export image card</button>
+            <button id="saveMatch" class="ghost-button">Save match</button>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="season">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Season stats</p>
+              <h2>Tournament trend</h2>
+            </div>
+            <span id="matchCount">0 saved matches</span>
+          </div>
+          <div class="trend" id="trendChart"></div>
+          <div class="advisor">
+            <h3>AI weakness advisor</h3>
+            <p id="advisorText">Log a few actions to reveal vulnerable zones and drill ideas.</p>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="team">
+          <div class="roster" id="roster"></div>
+          <div class="subs">
+            <h3>Substitutions</h3>
+            <div id="subLog"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="scout">
+          <div class="report">
+            <p class="eyebrow">Scout export</p>
+            <h2>Pro-league report card</h2>
+            <p id="reportCopy">A clean PDF-ready summary will include profile, heatmap, season form, best raid link, and coach notes.</p>
+            <label>
+              Highlight link
+              <input id="videoLink" value="https://kabaddi-arena.local/highlight/best-raid">
+            </label>
+            <button id="printReport" class="solid-button">Generate PDF report</button>
+          </div>
+          <div class="opponents">
+            <h3>Opponent profiling</h3>
+            <div id="opponentList"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="community">
+          <div class="leaderboard" id="leaderboard"></div>
+          <div class="bracket">
+            <h3>Matti tournament bracket</h3>
+            <div class="bracket-grid">
+              <span>Rampura Bulls</span><strong>Final</strong><span>Kere Raiders</span>
+              <span>Halli Warriors</span><strong>Semi</strong><span>Mandya Seven</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

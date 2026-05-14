@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mud">#7C4A25</color>
+    <color name="clay">#D96C32</color>
+    <color name="arena_teal">#087F8C</color>
+    <color name="arena_lime">#C7F34A</color>
+    <color name="ink">#14120F</color>
+    <color name="paper">#FFFAF0</color>
+</resources>
